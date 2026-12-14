@@ -1,0 +1,22 @@
+# Environnements virtuels
+venv/
+.venv/
+env/
+.env
+
+# PyCharm
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Bases de données
+*.sqlite3
+db.sqlite3
+
+# Fichiers statiques collectés
+/staticfiles/
+
+# Divers
+.DS_Store
