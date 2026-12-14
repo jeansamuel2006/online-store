@@ -1,0 +1,55 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}SkyStore — Главная{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<!-- Герой -->
+<div class="p-5 mb-5 bg-dark text-white rounded-3 text-center">
+    <h1 class="display-5 fw-bold">Добро пожаловать в SkyStore</h1>
+    <p class="lead col-lg-8 mx-auto">
+        Интернет-магазин, где вы найдёте качественные товары
+        по честным ценам. Проект создан в рамках учебного курса по Django.
+    </p>
+    <a href="{% url 'catalog:contacts' %}" class="btn btn-light btn-lg mt-2">
+        Связаться с нами
+    </a>
+</div>
+
+<!-- Преимущества -->
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="fs-1">🚚</div>
+                <h5 class="card-title mt-2">Быстрая доставка</h5>
+                <p class="card-text text-muted">
+                    Доставляем заказы по всей стране в кратчайшие сроки.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="fs-1">💳</div>
+                <h5 class="card-title mt-2">Удобная оплата</h5>
+                <p class="card-text text-muted">
+                    Любые способы оплаты: картой, наличными или онлайн.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="fs-1">⭐</div>
+                <h5 class="card-title mt-2">Гарантия качества</h5>
+                <p class="card-text text-muted">
+                    Только проверенные товары от надёжных поставщиков.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

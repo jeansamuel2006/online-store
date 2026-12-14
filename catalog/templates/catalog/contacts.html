@@ -1,0 +1,60 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}SkyStore — Контакты{% endblock %}
+{% block nav_contacts %}active{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Контакты</h1>
+
+<!-- Сообщение об успешной отправке (задание со звёздочкой) -->
+{% if feedback %}
+<div class="alert alert-success" role="alert">
+    {{ feedback }}
+</div>
+{% endif %}
+
+<div class="row g-5">
+    <!-- Контактная информация -->
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Наши контакты</h5>
+                <ul class="list-unstyled mb-0 mt-3">
+                    <li class="mb-2">📍 г. Москва, ул. Примерная, д. 1</li>
+                    <li class="mb-2">📞 +7 (900) 000-00-00</li>
+                    <li class="mb-2">✉️ info@skystore.example</li>
+                    <li>🕘 Ежедневно с 9:00 до 21:00</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма обратной связи -->
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Напишите нам</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Имя</label>
+                        <input type="text" class="form-control" id="name"
+                               name="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Эл. почта</label>
+                        <input type="email" class="form-control" id="email"
+                               name="email" placeholder="you@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Сообщение</label>
+                        <textarea class="form-control" id="message" name="message"
+                                  rows="4" placeholder="Текст сообщения"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
