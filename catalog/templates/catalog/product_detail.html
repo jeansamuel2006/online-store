@@ -1,0 +1,33 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ product.name }} — SkyStore{% endblock %}
+
+{% block content %}
+<a href="{% url 'catalog:home' %}" class="btn btn-link px-0 mb-3">← Назад к каталогу</a>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded shadow-sm"
+             alt="{{ product.name }}">
+        {% else %}
+        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center rounded"
+             style="height:300px;">
+            <span class="text-muted">Нет изображения</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <h1 class="h3">{{ product.name }}</h1>
+        {% if product.category %}
+        <span class="badge bg-secondary mb-3">{{ product.category.name }}</span>
+        {% endif %}
+        <p class="fs-4 fw-bold">{{ product.price }} ₽</p>
+        <p>{{ product.description|default:"Описание отсутствует." }}</p>
+        <ul class="list-unstyled text-muted small mt-3">
+            <li>Создан : {{ product.created_at|date:"d.m.Y H:i" }}</li>
+            <li>Изменён : {{ product.updated_at|date:"d.m.Y H:i" }}</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
