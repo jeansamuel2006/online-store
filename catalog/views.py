@@ -1,18 +1,27 @@
 from django.shortcuts import render
 
+from catalog.models import Product, Contacts
+
 
 def home(request):
-    """Контроллер главной страницы интернет-магазина."""
+    """Page d'accueil.
+
+    Tâche bonus : affiche en console les 5 derniers produits créés.
+    """
+    latest_products = Product.objects.order_by('-created_at')[:5]
+    print('5 derniers produits créés :')
+    for product in latest_products:
+        print(f' - {product.name} ({product.price})')
     return render(request, 'catalog/home.html')
 
 
 def contacts(request):
-    """Контроллер страницы контактов.
+    """Page de contacts.
 
-    Обрабатывает форму обратной связи: при POST-запросе принимает
-    данные формы и выводит сообщение об успешной отправке.
+    Affiche les coordonnées saisies dans l'admin (modèle Contacts) et
+    gère le formulaire de retour (message de confirmation à l'envoi).
     """
-    context = {}
+    context = {'contacts': Contacts.objects.all()}
     if request.method == 'POST':
         name = request.POST.get('name', '').strip()
         context['feedback'] = (

@@ -18,6 +18,7 @@ ainsi qu'un formulaire de contact fonctionnel.
 
 - Python 3.10+
 - Django 5.2
+- PostgreSQL (via psycopg2)
 - Bootstrap 5.3 (via CDN)
 
 ## Structure du projet
@@ -43,22 +44,39 @@ online-store/
 ## Installation et lancement
 
 ```bash
-# 1. Créer et activer l'environnement virtuel
+# 1. Environnement virtuel
 python -m venv venv
 venv\Scripts\activate        # Windows
 # source venv/bin/activate   # macOS / Linux
 
-# 2. Installer les dépendances
+# 2. Dépendances
 pip install -r requirements.txt
 
-# 3. Appliquer les migrations initiales
+# 3. Base de données PostgreSQL
+#    - créer une base nommée "online_store" (pgAdmin ou psql)
+#    - copier .env.example en .env et renseigner DB_PASSWORD
+copy .env.example .env         # Windows (cp sous macOS/Linux)
+
+# 4. Migrations
 python manage.py migrate
 
-# 4. Lancer le serveur de développement
+# 5. Superutilisateur (accès à /admin/)
+python manage.py createsuperuser
+
+# 6. Données de test (vide la base puis insère des produits)
+python manage.py fill
+
+# 7. Lancer le serveur
 python manage.py runserver
 ```
 
-Le site est alors accessible sur http://127.0.0.1:8000/
+Le site est alors accessible sur http://127.0.0.1:8000/ et l'admin sur http://127.0.0.1:8000/admin/
+
+### Charger les fixtures (alternative à `fill`)
+
+```bash
+python manage.py loaddata category product
+```
 
 ## Routes
 

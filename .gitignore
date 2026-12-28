@@ -20,3 +20,6 @@ db.sqlite3
 
 # Divers
 .DS_Store
+
+# Fichiers media uploadés
+media/

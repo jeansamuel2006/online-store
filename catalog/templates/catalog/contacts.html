@@ -19,12 +19,19 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h5 class="card-title">Наши контакты</h5>
+                {% for contact in contacts %}
                 <ul class="list-unstyled mb-0 mt-3">
-                    <li class="mb-2">📍 г. Москва, ул. Примерная, д. 1</li>
-                    <li class="mb-2">📞 +7 (900) 000-00-00</li>
-                    <li class="mb-2">✉️ info@skystore.example</li>
-                    <li>🕘 Ежедневно с 9:00 до 21:00</li>
+                    <li class="mb-2 fw-semibold">{{ contact.name }}</li>
+                    {% if contact.address %}<li class="mb-2">📍 {{ contact.address }}</li>{% endif %}
+                    {% if contact.phone %}<li class="mb-2">📞 {{ contact.phone }}</li>{% endif %}
+                    {% if contact.email %}<li class="mb-2">✉️ {{ contact.email }}</li>{% endif %}
+                    {% if contact.schedule %}<li>🕘 {{ contact.schedule }}</li>{% endif %}
                 </ul>
+                {% empty %}
+                <p class="text-muted mb-0 mt-3">
+                    Контактные данные пока не заполнены (добавьте их в админке).
+                </p>
+                {% endfor %}
             </div>
         </div>
     </div>
