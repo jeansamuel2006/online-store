@@ -1,0 +1,22 @@
+[
+  {
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {"name": "Смартфон", "description": "128 ГБ памяти", "image": "", "category": 1, "price": 120000, "created_at": "2026-12-26T09:00:00Z", "updated_at": "2026-12-26T09:00:00Z"}
+  },
+  {
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {"name": "Ноутбук", "description": "16 ГБ ОЗУ, SSD 512 ГБ", "image": "", "category": 1, "price": 350000, "created_at": "2026-12-26T09:00:00Z", "updated_at": "2026-12-26T09:00:00Z"}
+  },
+  {
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {"name": "Роман", "description": "Бестселлер года", "image": "", "category": 2, "price": 1500, "created_at": "2026-12-26T09:00:00Z", "updated_at": "2026-12-26T09:00:00Z"}
+  },
+  {
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {"name": "Футболка", "description": "100% хлопок", "image": "", "category": 3, "price": 3000, "created_at": "2026-12-26T09:00:00Z", "updated_at": "2026-12-26T09:00:00Z"}
+  }
+]
